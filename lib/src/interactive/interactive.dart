@@ -1,55 +1,9 @@
-// Copyright (c) 2025 flutter_joon_flat. Interactive extensions: tooltip, inkWell, hero, semantics, material.
+// Copyright (c) 2025 flutter_joon_flat. Interactive extensions: semantics（无 Material 依赖）。
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-/// 交互与辅助链式扩展：tooltip、inkWell、hero、semantics、material。
-/// 使用方式：child.tooltip('提示').hero('id')。
+/// 辅助链式扩展：semantics（无障碍/测试）。不包含 tooltip/inkWell/hero/material，避免 Material 依赖。
 extension JoonFlatInteractive on Widget {
-  /// 长按/悬停显示提示文案。
-  Widget tooltip(String message, {Duration? waitDuration}) => Tooltip(
-        message: message,
-        waitDuration: waitDuration,
-        child: this,
-      );
-
-  /// Material 风格的水波纹点击。需在 Material 祖先下使用。
-  Widget inkWell({
-    VoidCallback? onTap,
-    VoidCallback? onDoubleTap,
-    VoidCallback? onLongPress,
-    VoidCallback? onTapCancel,
-    Color? focusColor,
-    Color? hoverColor,
-    Color? highlightColor,
-    Color? splashColor,
-    double? borderRadius,
-  }) =>
-      Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          onDoubleTap: onDoubleTap,
-          onLongPress: onLongPress,
-          onTapCancel: onTapCancel,
-          focusColor: focusColor,
-          hoverColor: hoverColor,
-          highlightColor: highlightColor,
-          splashColor: splashColor,
-          borderRadius: borderRadius != null
-              ? BorderRadius.circular(borderRadius)
-              : null,
-          child: this,
-        ),
-      );
-
-  /// Hero 动画占位，用于页面切换共享元素。tag 需与目标页 Hero 的 tag 一致。
-  Widget hero(Object tag, {HeroFlightShuttleBuilder? flightShuttleBuilder}) =>
-      Hero(
-        tag: tag,
-        flightShuttleBuilder: flightShuttleBuilder,
-        child: this,
-      );
-
   /// 语义标签，用于无障碍与测试。
   Widget semantics({
     String? label,
@@ -116,25 +70,6 @@ extension JoonFlatInteractive on Widget {
         onPaste: onPaste,
         onDismiss: onDismiss,
         excludeSemantics: excludeSemantics,
-        child: this,
-      );
-
-  /// 用 Material 包裹，提供墨水效果等。color 默认透明。
-  Widget material({
-    Color? color,
-    double elevation = 0,
-    Color? shadowColor,
-    ShapeBorder? shape,
-    BorderRadius? borderRadius,
-    Clip clipBehavior = Clip.none,
-  }) =>
-      Material(
-        color: color ?? Colors.transparent,
-        elevation: elevation,
-        shadowColor: shadowColor,
-        shape: shape,
-        borderRadius: borderRadius,
-        clipBehavior: clipBehavior,
         child: this,
       );
 }

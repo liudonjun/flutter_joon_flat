@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1+1] - 2026-02-27
+
+### Changed
+
+- **No Material dependency**: Decoration and interactive modules no longer depend on `flutter/material.dart`; only `flutter/widgets.dart` is used. Suitable for apps with or without Material.
+- **Decoration**: `card()` now uses `Container` + `BoxDecoration` only (removed `Material`). Parameters: removed `elevation`, `clipBehavior`; added optional `boxShadow`.
+- **Interactive**: Removed `tooltip`, `inkWell`, `hero`, `material`. Only `semantics()` remains for accessibility/testing.
+
 ## [1.0.0+1] - 2026-02-27
 
 ### Added
@@ -16,7 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Gesture**: `onTap`, `onLongPress`, `onDoubleTap`, `onPan`, `onScale`, `onVerticalDrag`, `onHorizontalDrag`.
 - **Visibility**: `opacity`, `visible`, `offstage`, `showIf`, `hideIf`, `invisible`, `gone`.
 - **Transform**: `rotate`, `scale`, `translate`, `translateOffset`, `flipX`, `flipY`, `transform`.
-- **Interactive**: `tooltip`, `inkWell`, `hero`, `semantics`, `material`.
+- **Interactive**: `semantics`（无 Material 依赖；已移除 tooltip/inkWell/hero/material）。
 - **Conditional**: `when`, `branch`, `apply`, `replaceWhen`, `replaceWhenFalse`.
 
+[1.0.1+1]: https://github.com/liudonjun/flutter_joon_flat/releases/tag/v1.0.1
 [1.0.0+1]: https://github.com/liudonjun/flutter_joon_flat/releases/tag/v1.0.0

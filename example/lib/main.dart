@@ -117,7 +117,7 @@ class _DemoPageState extends State<DemoPage> {
         const SizedBox(height: 8),
         const Text('clipCircle').p(16).bg(Colors.cyan).clipCircle(),
         const SizedBox(height: 8),
-        const Text('card()').p(16).card(color: Colors.white, elevation: 2, shapeRadius: 8),
+        const Text('card()').p(16).card(color: Colors.white, shapeRadius: 8),
       ],
     );
   }
@@ -181,19 +181,14 @@ class _DemoPageState extends State<DemoPage> {
     );
   }
 
-  /// interactive: tooltip, inkWell, hero, material
+  /// interactive: semantics（无 Material 依赖）
   Widget _interactiveSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('tooltip("悬停/长按看提示")').p(12).bg(Colors.blue.shade100).tooltip('悬停/长按看提示'),
+        const Text('semantics(label)').p(12).bg(Colors.blue.shade100).semantics(label: '示例标签'),
         const SizedBox(height: 8),
-        const Text('inkWell onTap').p(12).bg(Colors.green.shade100).roundedLg().inkWell(
-              onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('InkWell 点击'))),
-              borderRadius: 8,
-            ),
-        const SizedBox(height: 8),
-        const Text('material(color)').p(12).material(color: Colors.orange.shade100, borderRadius: BorderRadius.circular(8)),
+        const Text('semantics(button: true)').p(12).bg(Colors.green.shade100).roundedLg().semantics(button: true, label: '按钮'),
       ],
     );
   }

@@ -3,7 +3,7 @@
 [![pub package](https://img.shields.io/pub/v/flutter_joon_flat.svg)](https://pub.dev/packages/flutter_joon_flat)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/liudonjun/flutter_joon_flat/blob/main/LICENSE)
 
-Flutter widget extension library that turns nested widget trees into **chainable calls**. Design follows **Tailwind CSS**–style utility-first naming and spacing scale.
+Flutter widget extension library that turns nested widget trees into **chainable calls**. Design follows **Tailwind CSS**–style utility-first naming. **No Material dependency**—uses only `flutter/widgets.dart` (and painting), so it works with or without Material.
 
 **One line:** `Text('Hi').p(16).bg(Colors.white).onTap(() {}).center()` instead of deep nesting.
 
@@ -81,7 +81,7 @@ Text('Hi')
 | **gesture** | Gestures | `onTap`, `onLongPress`, `onDoubleTap`, `onPan`, `onScale`, `onVerticalDrag`, `onHorizontalDrag` |
 | **visibility** | Visibility | `opacity`, `visible`, `offstage`, `showIf`, `hideIf`, `invisible`, `gone` |
 | **transform** | Transform | `rotate`, `scale`, `translate`, `translateOffset`, `flipX`, `flipY`, `transform` |
-| **interactive** | Interactive / a11y | `tooltip`, `inkWell`, `hero`, `semantics`, `material` |
+| **interactive** | 无障碍/测试 | `semantics`（无 Material 依赖） |
 | **conditional** | Conditional chaining | `when`, `branch`, `apply`, `replaceWhen`, `replaceWhenFalse` |
 
 ---

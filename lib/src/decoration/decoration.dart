@@ -1,12 +1,11 @@
-// Copyright (c) 2025 flutter_joon_flat. Decoration extensions: bg, rounded, shadow, clip, card.
+// Copyright (c) 2025 flutter_joon_flat. Decoration extensions: bg, rounded, shadow, clip, card（纯 Container，无 Material）。
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../theme/spacing.dart';
 
-/// 装饰链式扩展：背景色、圆角、阴影、裁剪、Card 等。
-/// 命名参考 Tailwind：bg、rounded-sm/md/lg/xl、shadow-sm/md/lg。
-/// 使用方式：child.bg(Colors.white).roundedLg().shadowMd()。
+/// 装饰链式扩展：背景色、圆角、阴影、裁剪、card（无 Material 依赖）。
+/// 使用方式：child.bg(color).roundedLg().shadowMd()。
 extension JoonFlatDecoration on Widget {
   /// 纯色背景（Tailwind bg-*）。
   Widget bg(Color color) => DecoratedBox(
@@ -123,30 +122,33 @@ extension JoonFlatDecoration on Widget {
         child: this,
       );
 
-  /// Material 卡片风格：圆角 + 阴影 + 背景色。基于 Material 实现，保证点击水波纹等效果。
+  /// 卡片风格：圆角 + 阴影 + 背景色（纯 Container，无 Material）。
   Widget card({
     Color? color,
-    double elevation = 1,
     double? shapeRadius,
     EdgeInsetsGeometry? margin,
     EdgeInsetsGeometry? padding,
-    Clip clipBehavior = Clip.none,
+    List<BoxShadow>? boxShadow,
   }) {
-    final Widget content = padding != null
-        ? Padding(padding: padding, child: this)
-        : this;
+    final double r = shapeRadius ?? 4;
+    final BorderRadius radius = BorderRadius.circular(r);
+    final Widget content =
+        padding != null ? Padding(padding: padding, child: this) : this;
     return Container(
       margin: margin,
-      child: Material(
+      decoration: BoxDecoration(
         color: color ?? const Color(0xFFFAFAFA),
-        elevation: elevation,
-        shadowColor: const Color(0x1A000000),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(shapeRadius ?? 4),
-        ),
-        clipBehavior: clipBehavior,
-        child: content,
+        borderRadius: radius,
+        boxShadow: boxShadow ??
+            const [
+              BoxShadow(
+                color: Color(0x1A000000),
+                offset: Offset(0, 1),
+                blurRadius: 2,
+              ),
+            ],
       ),
+      child: ClipRRect(borderRadius: radius, child: content),
     );
   }
 }
